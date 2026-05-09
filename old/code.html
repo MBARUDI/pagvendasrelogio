@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="pt"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AERO PRO - Smartwatch Pessoal de Bem-Estar</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "error-container": "#93000a",
+                        "outline-variant": "#3b494b",
+                        "on-surface": "#e3e2e7",
+                        "on-secondary-fixed": "#1c1b1b",
+                        "tertiary": "#f9f5f5",
+                        "surface-tint": "#00dbe9",
+                        "primary": "#dbfcff",
+                        "on-surface-variant": "#b9cacb",
+                        "inverse-surface": "#e3e2e7",
+                        "on-error": "#690005",
+                        "primary-fixed": "#7df4ff",
+                        "tertiary-fixed-dim": "#c9c6c5",
+                        "tertiary-fixed": "#e5e2e1",
+                        "surface-container-highest": "#343539",
+                        "inverse-primary": "#006970",
+                        "on-secondary-fixed-variant": "#474746",
+                        "surface-bright": "#38393d",
+                        "on-secondary-container": "#b7b5b4",
+                        "on-primary-container": "#006970",
+                        "on-tertiary-fixed": "#1c1b1b",
+                        "on-tertiary-fixed-variant": "#474646",
+                        "error": "#ffb4ab",
+                        "secondary-container": "#474746",
+                        "surface-container-high": "#292a2e",
+                        "secondary": "#c8c6c5",
+                        "background": "#121317",
+                        "secondary-fixed": "#e5e2e1",
+                        "primary-fixed-dim": "#00dbe9",
+                        "inverse-on-surface": "#2f3034",
+                        "on-tertiary": "#313030",
+                        "on-primary-fixed": "#002022",
+                        "on-error-container": "#ffdad6",
+                        "on-primary": "#00363a",
+                        "surface-container-lowest": "#0d0e12",
+                        "outline": "#849495",
+                        "surface-dim": "#121317",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "on-secondary": "#313030",
+                        "primary-container": "#00f0ff",
+                        "surface-variant": "#343539",
+                        "surface-container-low": "#1a1b1f",
+                        "on-primary-fixed-variant": "#004f54",
+                        "on-tertiary-container": "#605e5e",
+                        "on-background": "#e3e2e7",
+                        "tertiary-container": "#dcd9d8",
+                        "surface-container": "#1e1f23",
+                        "surface": "#121317"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    spacing: {
+                        "container-max": "1280px",
+                        "stack-sm": "16px",
+                        "section-padding": "120px",
+                        "stack-lg": "64px",
+                        "unit": "8px",
+                        "gutter": "24px",
+                        "stack-md": "32px"
+                    },
+                    fontFamily: {
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-caps": ["Space Grotesk"],
+                        "display-xl": ["Space Grotesk"],
+                        "headline-md": ["Space Grotesk"],
+                        "headline-lg": ["Space Grotesk"]
+                    },
+                    fontSize: {
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "label-caps": ["12px", { "lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "700" }],
+                        "display-xl": ["72px", { "lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "700" }],
+                        "headline-md": ["32px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "headline-lg": ["48px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 200, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background antialiased overflow-x-hidden selection:bg-primary-container selection:text-on-primary-fixed">
+<!-- TopAppBar Shared Component -->
+<header class="sticky top-0 w-full z-50 bg-[#0A0A0A]/80 backdrop-blur-[20px] border-b border-white/10 shadow-[0_4px_30px_rgba(0,0,0,0.1)]">
+<div class="flex justify-between items-center max-w-7xl mx-auto px-8 py-5">
+<div class="text-2xl font-black italic tracking-tighter text-white">
+                AERO_PRO
+            </div>
+<nav class="hidden md:flex gap-8">
+<a class="font-['Space_Grotesk'] uppercase tracking-widest text-sm font-bold text-white/60 hover:text-[#00F0FF] hover:drop-shadow-[0_0_8px_rgba(0,240,255,0.5)] transition-all active:scale-95 transition-transform duration-200" href="#">Performance</a>
+<a class="font-['Space_Grotesk'] uppercase tracking-widest text-sm font-bold text-[#00F0FF] border-b border-[#00F0FF] pb-1 hover:text-[#00F0FF] hover:drop-shadow-[0_0_8px_rgba(0,240,255,0.5)] transition-all active:scale-95 transition-transform duration-200" href="#">Health</a>
+<a class="font-['Space_Grotesk'] uppercase tracking-widest text-sm font-bold text-white/60 hover:text-[#00F0FF] hover:drop-shadow-[0_0_8px_rgba(0,240,255,0.5)] transition-all active:scale-95 transition-transform duration-200" href="#">Design</a>
+<a class="font-['Space_Grotesk'] uppercase tracking-widest text-sm font-bold text-white/60 hover:text-[#00F0FF] hover:drop-shadow-[0_0_8px_rgba(0,240,255,0.5)] transition-all active:scale-95 transition-transform duration-200" href="#">Specs</a>
+</nav>
+<button class="font-['Space_Grotesk'] uppercase tracking-widest text-sm font-bold text-[#00F0FF] hover:text-[#00F0FF] hover:drop-shadow-[0_0_8px_rgba(0,240,255,0.5)] transition-all active:scale-95 transition-transform duration-200 hidden md:block">
+                Buy Now
+            </button>
+</div>
+</header>
+<main>
+<!-- Hero Section -->
+<section class="max-w-container-max mx-auto px-gutter pt-section-padding pb-stack-lg grid grid-cols-1 md:grid-cols-12 gap-gutter items-center min-h-[870px]">
+<div class="md:col-span-6 flex flex-col gap-stack-md z-10">
+<div class="inline-flex items-center gap-2 px-3 py-1 bg-surface-container-high border border-outline/30 rounded-full w-fit">
+<span class="w-2 h-2 rounded-full bg-primary-container shadow-[0_0_8px_rgba(0,240,255,0.5)]"></span>
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Lançamento Exclusivo</span>
+</div>
+<h1 class="font-display-xl text-display-xl text-on-surface">
+                    Conexão Total, <br/>
+<span class="text-primary-container drop-shadow-[0_0_15px_rgba(0,240,255,0.3)]">Saúde em Foco</span>: <br/>
+                    O Seu Novo Assistente Pessoal de Bem-Estar.
+                </h1>
+<div class="flex flex-col gap-unit mt-stack-sm">
+<span class="font-body-md text-body-md text-on-surface-variant line-through opacity-60">De R$ 289,00</span>
+<div class="flex items-baseline gap-4">
+<span class="font-headline-lg text-headline-lg text-on-surface">R$ 187,00</span>
+<span class="font-label-caps text-label-caps text-primary-fixed uppercase tracking-widest bg-primary-fixed/10 px-2 py-1 rounded-DEFAULT border border-primary-fixed/20">-35% OFF</span>
+</div>
+</div>
+<button class="mt-stack-sm bg-primary-container text-background font-label-caps text-label-caps py-4 px-8 rounded-DEFAULT hover:bg-primary-fixed-dim transition-colors shadow-[0_0_20px_rgba(0,240,255,0.2)] hover:shadow-[0_0_30px_rgba(0,240,255,0.4)] w-full md:w-fit flex items-center justify-center gap-2">
+                    Comprar Agora
+                    <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+<div class="flex items-center gap-2 mt-stack-sm opacity-80">
+<span class="material-symbols-outlined text-primary-container text-[16px]">verified</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant">Qualidade Original Garantida. Produto 100% Autêntico.</span>
+</div>
+</div>
+<div class="md:col-span-6 relative h-[600px] flex items-center justify-center">
+<!-- Ambient Glow -->
+<div class="absolute inset-0 bg-primary-container/10 blur-[100px] rounded-full z-0"></div>
+<img class="relative z-10 w-full max-w-[500px] object-cover rounded-xl filter drop-shadow-2xl" data-alt="A hyper-realistic, studio-quality product shot of a futuristic, premium smartwatch floating in a dark void. The watch features a sleek, matte black titanium chassis and a glowing, vibrant cyan digital display showing complex biometric data graphs. The lighting is cinematic, with a soft overhead rim light outlining the sleek curves of the glass and metal. The background is a deep, immersive black (#121317), creating a high-tech, luxurious, and minimalist aesthetic suitable for an elite engineering brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCfFZ2tjX5Fv-3Vhpx42zTi08F9txICF9hAyJqwRdOVPUWa4XXoh0JVgUr5V7PVPASFVFwGhuYc2Ai7Ses6r0LAuAgoaue0b14IIPMNBdBr-tlHamR5UIpshAKYCGhdYdsZnG0-2e9NResp67aYKB9Fn6ma9E3RIUkXuTlu84nnUL24JuE63F0H-kK-NpdGN2YQHDr7tfpAd5J5-8agHihU6ROKqEoTm0NpYg7a-fGFYPkPQbJxwdPiwPim2R2JYPuZ9usgDiYPTNKs"/>
+</div>
+</section><!-- Premium Collection Section -->
+<section class="bg-surface-container-lowest border-y border-white/5 py-section-padding">
+<div class="max-w-container-max mx-auto px-gutter">
+<div class="text-center mb-stack-lg">
+<span class="font-label-caps text-label-caps text-primary-container uppercase tracking-widest">Exclusividade</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mt-2">Coleção Premium</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-stack-sm max-w-2xl mx-auto">Descubra edições limitadas que unem a alta relojoaria com a tecnologia de ponta AERO.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter"><!-- Classic Gold Edition Card -->
+<div class="group relative overflow-hidden bg-surface-container-low rounded-xl border border-white/5 hover:border-primary-container/30 transition-all duration-500">
+<div class="aspect-[4/5] w-full overflow-hidden">
+<img alt="Classic Gold Edition" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida/ADBb0ugekFrunqzHz94jG6SSkfT1jyQZFxkVZKQQmZEB4o_eladoXm4ICqY6FhoM0a1nsklxoVu5nPlx4iU0zR9EcXipSjMmLR-yLsFmhOp0zo2w0r-RtPSEBtiEzZZRuaagWX_W4PE4qpF6J0l5OtX5_hs9rkswUbMTWt0d1ERzPUYGQqk-FceXOWm3s8VSu5yFRR7Qb-Csn5BM9EViT9BuXn5cXe8X3ephGRJvbC5SIORtl1K8W0y4mxIpOoeZC-guiVhObkw71Te-ow"/>
+</div>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent flex flex-col justify-end p-stack-md">
+<h3 class="font-headline-md text-headline-md text-on-surface">Classic Gold Edition</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2 mb-stack-sm">O ápice da sofisticação. Acabamento em ouro para quem não abre mão do luxo no dia a dia.</p>
+<button class="flex items-center gap-2 text-primary-container font-label-caps text-label-caps uppercase tracking-widest group/btn">
+                        Ver Detalhes
+                        <span class="material-symbols-outlined text-[18px] group-hover/btn:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Skeleton Collection Card -->
+<div class="group relative overflow-hidden bg-surface-container-low rounded-xl border border-white/5 hover:border-primary-container/30 transition-all duration-500">
+<div class="aspect-[4/5] w-full overflow-hidden">
+<img alt="Coleção Skeleton" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida/ADBb0uiI12xRbhremE6pei0JL_TBJrdy_AgSEgVgLy0fZ0rFfC1W40ABJ6AT-DlvPkTzvcVsNLEb_uHNQeWyb-K0Wsuw7pJ5MSRG0bxkp5eptEUzG0jiX_bD3PQUSFn2h4i1h8SAOM6FHJ_40PKxHbAKdTw_NE7JH-LIg8zQglKQpG1Wqnr7aFFOj5TiyXDoaLC24gsSUrZvKI910JKfNTExIRoJ9RJFKzZ0x-yT_a_o5xaOY8TbSdPfoCEcQUp1LZHVYJ3qwBhk-hgFDnM"/>
+</div>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent flex flex-col justify-end p-stack-md">
+<h3 class="font-headline-md text-headline-md text-on-surface">Coleção Skeleton</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2 mb-stack-sm">Engenharia à mostra. Um tributo à precisão mecânica e ao design atemporal.</p>
+<button class="flex items-center gap-2 text-primary-container font-label-caps text-label-caps uppercase tracking-widest group/btn">
+                        Ver Detalhes
+                        <span class="material-symbols-outlined text-[18px] group-hover/btn:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</div>
+</div></div>
+</div>
+</section>
+<!-- Connectivity Section -->
+<section class="max-w-container-max mx-auto px-gutter py-section-padding">
+<div class="text-center mb-stack-lg">
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Nunca Perca o que Importa.</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-stack-sm max-w-2xl mx-auto">Notificações em tempo real diretamente no seu pulso. Mantenha-se conectado sem precisar tirar o telefone do bolso.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Card 1 -->
+<div class="bg-surface-container-low/60 backdrop-blur-xl border border-white/5 rounded-xl p-stack-md hover:border-primary-container/30 transition-colors group">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center mb-stack-sm group-hover:bg-primary-container/10 transition-colors">
+<span class="material-symbols-outlined text-on-surface group-hover:text-primary-container transition-colors">chat</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-unit">WhatsApp</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Leia mensagens completas e mantenha suas conversas em dia com alertas instantâneos.</p>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-low/60 backdrop-blur-xl border border-white/5 rounded-xl p-stack-md hover:border-primary-container/30 transition-colors group">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center mb-stack-sm group-hover:bg-primary-container/10 transition-colors">
+<span class="material-symbols-outlined text-on-surface group-hover:text-primary-container transition-colors">photo_camera</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-unit">Instagram</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Fique por dentro das interações sociais, curtidas e DMs sem interrupções.</p>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-low/60 backdrop-blur-xl border border-white/5 rounded-xl p-stack-md hover:border-primary-container/30 transition-colors group">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center mb-stack-sm group-hover:bg-primary-container/10 transition-colors">
+<span class="material-symbols-outlined text-on-surface group-hover:text-primary-container transition-colors">call</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-unit">Chamadas</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Visualize quem está ligando e rejeite chamadas indesejadas com um simples toque.</p>
+</div>
+</div>
+</section>
+<!-- Health Section (Bento Grid Style) -->
+<section class="bg-surface-container-lowest py-section-padding border-y border-white/5">
+<div class="max-w-container-max mx-auto px-gutter">
+<div class="mb-stack-lg">
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Seu Assistente de Bem-Estar 24/7.</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-stack-sm max-w-2xl">Monitoramento contínuo de dados vitais com precisão clínica. O cockpit do seu corpo, sempre acessível.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter auto-rows-[250px]">
+<!-- Heart Rate (Large Span) -->
+<div class="md:col-span-8 bg-surface-container-low/80 backdrop-blur-xl border border-white/10 border-t-white/20 rounded-xl p-stack-md relative overflow-hidden flex flex-col justify-between">
+<div class="absolute top-0 right-0 w-64 h-64 bg-error-container/20 blur-[80px] rounded-full -translate-y-1/2 translate-x-1/4"></div>
+<div class="flex justify-between items-start z-10">
+<div>
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-error">favorite</span>
+                                    Frequência Cardíaca
+                                </span>
+<div class="mt-4 flex items-baseline gap-2">
+<span class="font-display-xl text-display-xl text-on-surface">72</span>
+<span class="font-body-md text-body-md text-on-surface-variant">BPM</span>
+</div>
+</div>
+<div class="bg-surface text-on-surface px-3 py-1 rounded-DEFAULT border border-white/5 font-label-caps text-label-caps">
+                                STATUS: ESTÁVEL
+                            </div>
+</div>
+<div class="w-full h-16 border-b border-primary-container/30 relative z-10">
+<!-- Placeholder for minimal graph styling using borders -->
+<div class="absolute bottom-0 w-full h-[1px] bg-gradient-to-r from-transparent via-primary-container to-transparent opacity-50"></div>
+</div>
+</div>
+<!-- Sleep Tracking -->
+<div class="md:col-span-4 bg-surface-container-low/80 backdrop-blur-xl border border-white/10 border-t-white/20 rounded-xl p-stack-md flex flex-col justify-between">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-primary-container">bedtime</span>
+                            Monitoramento de Sono
+                        </span>
+<div>
+<div class="font-headline-lg text-headline-lg text-on-surface">7h 45m</div>
+<div class="font-body-md text-body-md text-primary-container mt-unit">Qualidade: Excelente</div>
+</div>
+</div>
+<!-- Blood Pressure -->
+<div class="md:col-span-4 bg-surface-container-low/80 backdrop-blur-xl border border-white/10 border-t-white/20 rounded-xl p-stack-md flex flex-col justify-between">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-on-surface">monitor_heart</span>
+                            Pressão Arterial
+                        </span>
+<div>
+<div class="font-headline-lg text-headline-lg text-on-surface">120/80</div>
+<div class="font-body-md text-body-md text-on-surface-variant mt-unit">Última leitura: 10 min atrás</div>
+</div>
+</div>
+<!-- Reminders -->
+<div class="md:col-span-8 bg-surface-container-low/80 backdrop-blur-xl border border-white/10 border-t-white/20 rounded-xl p-stack-md flex flex-col justify-between">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest">Lembretes Inteligentes</span>
+<div class="flex gap-4">
+<div class="flex-1 bg-surface border border-white/5 rounded-lg p-4 flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-primary-fixed/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary-fixed">water_drop</span>
+</div>
+<div>
+<div class="font-headline-md text-headline-md text-on-surface text-[20px]">Hidratação</div>
+<div class="font-label-caps text-label-caps text-on-surface-variant mt-1">A CADA 2 HORAS</div>
+</div>
+</div>
+<div class="flex-1 bg-surface border border-white/5 rounded-lg p-4 flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-error-container/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-error">medication</span>
+</div>
+<div>
+<div class="font-headline-md text-headline-md text-on-surface text-[20px]">Medicação</div>
+<div class="font-label-caps text-label-caps text-on-surface-variant mt-1">ALERTAS DIÁRIOS</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Technical Specs -->
+<section class="max-w-container-max mx-auto px-gutter py-section-padding">
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-stack-lg">Especificações Técnicas.</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-x-gutter gap-y-stack-sm">
+<div class="flex items-center justify-between border-b border-white/10 pb-4">
+<span class="font-body-md text-body-md text-on-surface-variant">Métricas de Exercício</span>
+<span class="font-label-caps text-label-caps text-on-surface tracking-widest">MULTIPLOS MODOS ESPORTIVOS</span>
+</div>
+<div class="flex items-center justify-between border-b border-white/10 pb-4">
+<span class="font-body-md text-body-md text-on-surface-variant">Histórico de Dados</span>
+<span class="font-label-caps text-label-caps text-on-surface tracking-widest">SINCRONIZAÇÃO EM NUVEM</span>
+</div>
+<div class="flex items-center justify-between border-b border-white/10 pb-4">
+<span class="font-body-md text-body-md text-on-surface-variant">Idiomas Suportados</span>
+<span class="font-label-caps text-label-caps text-on-surface tracking-widest">PORTUGUÊS, INGLÊS, ESPANHOL</span>
+</div>
+<div class="flex items-center justify-between border-b border-white/10 pb-4">
+<span class="font-body-md text-body-md text-on-surface-variant">Resistência à Água</span>
+<span class="font-label-caps text-label-caps text-on-surface tracking-widest">IP68 CERTIFICADO</span>
+</div>
+<div class="flex items-center justify-between border-b border-white/10 pb-4">
+<span class="font-body-md text-body-md text-on-surface-variant">Duração da Bateria</span>
+<span class="font-label-caps text-label-caps text-on-surface tracking-widest">ATÉ 7 DIAS (USO CONTÍNUO)</span>
+</div>
+<div class="flex items-center justify-between border-b border-white/10 pb-4">
+<span class="font-body-md text-body-md text-on-surface-variant">Compatibilidade</span>
+<span class="font-label-caps text-label-caps text-on-surface tracking-widest">iOS &amp; ANDROID</span>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer Shared Component -->
+<footer class="w-full py-20 border-t border-white/5 bg-[#0A0A0A]">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-7xl mx-auto px-12">
+<div>
+<div class="text-lg font-bold text-white mb-4">AERO_PRO</div>
+<p class="font-['Space_Grotesk'] text-[10px] tracking-tight uppercase text-white/40">© 2024 AERO ENGINEERING. PRECISION PERFORMANCE DATA.</p>
+</div>
+<div class="flex flex-col md:flex-row gap-6 md:justify-end">
+<a class="font-['Space_Grotesk'] text-[10px] tracking-tight uppercase text-white/40 hover:text-white transition-colors cursor-pointer" href="#">Privacy Policy</a>
+<a class="font-['Space_Grotesk'] text-[10px] tracking-tight uppercase text-white/40 hover:text-white transition-colors cursor-pointer" href="#">Terms of Service</a>
+<a class="font-['Space_Grotesk'] text-[10px] tracking-tight uppercase text-white/40 hover:text-white transition-colors cursor-pointer" href="#">Authenticity</a>
+<a class="font-['Space_Grotesk'] text-[10px] tracking-tight uppercase text-white/40 hover:text-white transition-colors cursor-pointer" href="#">Support</a>
+</div>
+</div>
+</footer>
+</body></html>

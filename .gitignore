@@ -1,0 +1,17 @@
+node_modules
+.DS_Store
+dist
+dist-ssr
+*.local
+.vscode
+.idea
+.gemini
+package-lock.json
+public/images/*.png
+!public/images/classic_gold.png
+!public/images/skeleton_edition.png
+!public/images/midnight_edition.png
+!public/images/titanium_silver.png
+!public/images/luxury_classic.png
+!public/images/rose_gold_smart.png
+!public/images/digital_cosmos.png
